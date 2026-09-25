@@ -1,4 +1,5 @@
 vim.opt.termguicolors = true
+vim.o.background = "dark"
 vim.cmd.colorscheme("retrobox")
 
 -- ============================================================================
@@ -180,14 +181,14 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 			return
 		end
 
-		local has_efm = false
+		local can_format = false
 		for _, c in ipairs(vim.lsp.get_clients({ bufnr = args.buf })) do
-			if c.name == "efm" then
-				has_efm = true
+			if c.name == "efm" or c.name == "ty" then
+				can_format = true
 				break
 			end
 		end
-		if not has_efm then
+		if not can_format then
 			return
 		end
 
@@ -195,11 +196,12 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 			bufnr = args.buf,
 			timeout_ms = 2000,
 			filter = function(c)
-				return c.name == "efm"
+				return c.name == "efm" or c.name == "ty"
 			end,
 		})
 	end,
 })
+
 -- highlight yanked text
 vim.api.nvim_create_autocmd("TextYankPost", {
 	group = augroup,
@@ -681,6 +683,7 @@ vim.lsp.config("lua_ls", {
 vim.lsp.config("pyright", {})
 vim.lsp.config("bashls", {})
 vim.lsp.config("ts_ls", {})
+vim.lsp.config("ty", {})
 vim.lsp.config("gopls", {})
 vim.lsp.config("clangd", {})
 vim.lsp.config("omnisharp", {})
@@ -690,7 +693,7 @@ do
 	local stylua = require("efmls-configs.formatters.stylua")
 
 	local flake8 = require("efmls-configs.linters.flake8")
-	local ruff_format = require("efmls-configs.formatters.ruff")
+	local autopep8 = require("efmls-configs.formatters.autopep8")
 
 	local prettier_d = require("efmls-configs.formatters.prettier_d")
 	local eslint_d = require("efmls-configs.linters.eslint_d")
@@ -740,7 +743,7 @@ do
 				jsonc = { eslint_d, fixjson },
 				lua = { luacheck, stylua },
 				markdown = { prettier_d },
-				python = { flake8, ruff_format },
+				python = { flake8, autopep8 },
 				sh = { shellcheck, shfmt },
 				typescript = { eslint_d, prettier_d },
 				typescriptreact = { eslint_d, prettier_d },
@@ -750,10 +753,10 @@ do
 		},
 	})
 end
-
+-- Required: Enable the language server
 vim.lsp.enable({
 	"lua_ls",
-	"pyright",
+	"ty",
 	"bashls",
 	"ts_ls",
 	"gopls",
