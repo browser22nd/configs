@@ -20,6 +20,10 @@
       "rev": "a3b5e6bebcc604d0286fffa1c4eb05b066a2a198",
       "src": "https://www.github.com/ibhagwan/fzf-lua"
     },
+    "lualine.nvim": {
+      "rev": "221ce6b2d999187044529f49da6554a92f740a96",
+      "src": "https://github.com/nvim-lualine/lualine.nvim"
+    },
     "mason-lspconfig.nvim": {
       "rev": "761d376b5fbe6b21f659432ffadc1205c660176c",
       "src": "https://github.com/mason-org/mason-lspconfig.nvim"
